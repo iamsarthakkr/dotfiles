@@ -1,17 +1,9 @@
-# cp template
 snippet cp "cp template"
     #include <bits/stdc++.h>
-    
-    /*
-    #include <ext/pb_ds/assoc_container.hpp>
-    #include <ext/pb_ds/tree_policy.hpp>template
-    */
-    
+    #include <cassert>
+
     using namespace std;
-    // using namespace __gnu_pbds;
-    
-    // typedef tree<int, null_type, less<int>, rb_tree_tag, tree_order_statistics_node_update> ordered_set;
-    
+
     typedef long long ll;
     typedef unsigned long long ull;
     typedef long double lld;
@@ -23,7 +15,7 @@ snippet cp "cp template"
     typedef vector<vll> vvll;
     typedef vector<pii> vpii;
     typedef vector<pll> vpll;
-    
+
     #define pb push_back
     #define fi first
     #define se second
@@ -36,46 +28,46 @@ snippet cp "cp template"
     #define all(a) (a).begin(), (a).end()
     #define rall(a) (a).rbegin(), (a).rend()
     #define len(a) (int)(a).size()
-    
+
     #ifdef SARTHAK_LOCAL
-    #include "/Users/sarthakkumar/work/Cpp/Templates/Common/debug.hpp"
+    #include "debug.hpp"
     #else
     #define debug(...) ((void)0)
     #endif
-    
+
     template <typename T> inline T sq(const T &x) { return x * x; }
     template <typename T> inline bool cmin(T &a, const T &b) { return b < a ? a = b, true : false; }
     template <typename T> inline bool cmax(T &a, const T &b) { return b > a ? a = b, true : false; }
-    
+
     void Main(int tc) {
         ${0}
     }
-    
-    #define MULTI // comment for single test
-    
+
+    #define MULTI
+
     int main() {
         ios::sync_with_stdio(false);
         cin.tie(nullptr);
         cout << setprecision(12) << fixed;
-    
+
         int tt = 1;
     #ifdef MULTI
         cin >> tt;
     #endif
-    
+
         for(int t = 1; t <= tt; t++) {
     #ifdef SARTHAK_LOCAL
             cerr << "Test Case: #" << t << '\n';
             cerr << "---------------" << '\n';
     #endif
-    
+
             Main(t);
-    
+
     #ifdef SARTHAK_LOCAL
             cerr << "---------------" << '\n';
     #endif
         }
-    
+
     #ifdef SARTHAK_LOCAL
         cerr << "Total Time: " << (double)clock() * 1e3 / CLOCKS_PER_SEC << "ms" << '\n';
     #endif

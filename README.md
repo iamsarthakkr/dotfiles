@@ -14,6 +14,7 @@ dotfiles/
 ├── zsh/.zshrc
 ├── claude/.claude/CLAUDE.md
 ├── clangd/Library/Preferences/clangd/config.yaml
+├── clang-format/.clang-format   # global C++ style: 4-space indent, used by clang-format + clangd
 └── vs-code/...        # reference copy only — not a stow package, not linked by install.sh
 ```
 
@@ -28,7 +29,7 @@ config there without ever touching this repo.
 ./install.sh
 ```
 
-This stows `nvim`, `tmux`, `ghostty`, `zsh`, `claude`, and `clangd` into `$HOME`. Requires
+This stows `nvim`, `tmux`, `ghostty`, `zsh`, `claude`, `clangd`, and `clang-format` into `$HOME`. Requires
 `stow` (`brew install stow`).
 
 Note: on macOS clangd reads its user config from `~/Library/Preferences/clangd/config.yaml`
