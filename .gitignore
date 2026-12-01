@@ -1,5 +1,4 @@
-*/.DS_Store
-.config/github-copilot/
-.config/cagent/
-.config/gh/
-.config/git/
+.DS_Store
+
+# VS Code internal app state (account/extension data) — never commit
+vs-code/globalStorage/

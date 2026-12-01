@@ -54,12 +54,11 @@ M.toggle_terminal = function(opts)
 		state.float.chan = chan_nr
 		if vim.bo[state.float.buf].buftype ~= "terminal" then
 			vim.api.nvim_set_current_win(state.float.win)
-			state.float.chan = vim.fn.termopen(os.getenv("SHELL") or "sh")
-			vim.bo[state.float.buf].buftype = "terminal"
+			state.float.chan = vim.fn.jobstart(os.getenv("SHELL") or "sh", { term = true })
 		end
 
 		if state.buf_dir ~= buf_dir then
-			M.send_to_terminal("cd " .. buf_dir .. " && clear")
+			M.send_to_terminal("cd " .. vim.fn.shellescape(buf_dir) .. " && clear")
 			state.buf_dir = buf_dir
 		end
 		vim.cmd("startinsert")

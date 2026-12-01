@@ -5,10 +5,7 @@ return {
 	dependencies = {
 		"saghen/blink.cmp",
 		{ "antosha417/nvim-lsp-file-operations", config = true },
-
-		-- neodev.nvim is archived/deprecated for newer Lua LS setups.
-		-- Consider replacing it with folke/lazydev.nvim.
-		{ "folke/neodev.nvim", opts = {} },
+		{ "folke/lazydev.nvim", ft = "lua", opts = {} },
 	},
 
 	config = function()
@@ -93,11 +90,33 @@ return {
 			},
 		})
 
+		vim.lsp.config("jdtls", {
+			settings = {
+				java = {
+					format = {
+						settings = {
+							url = "./formats/java.xml",
+							profile = "GoogleStyle",
+						},
+					},
+				},
+			},
+		})
+
+		vim.lsp.config("clangd", {
+			cmd = {
+				"clangd",
+				"--background-index",
+				"--query-driver=/opt/homebrew/bin/g++-*",
+			},
+		})
+
 		vim.lsp.enable({
 			"ts_ls",
 			"lua_ls",
 			"tailwindcss",
 			"clangd",
+			"jdtls",
 		})
 
 		local group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true })
@@ -139,7 +158,8 @@ return {
 
 				map("n", "<leader>D", "<cmd>Telescope diagnostics bufnr=0<CR>", "Show buffer diagnostics")
 
-				map("n", "<leader>d", vim.diagnostic.open_float, "Show line diagnostics")
+				-- Not <leader>d: that's the global "delete to void register" map.
+				map("n", "gl", vim.diagnostic.open_float, "Show line diagnostics")
 
 				map("n", "K", vim.lsp.buf.hover, "Show documentation")
 			end,

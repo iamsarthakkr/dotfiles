@@ -13,7 +13,8 @@ dotfiles/
 ├── ghostty/.config/ghostty/config
 ├── zsh/.zshrc
 ├── claude/.claude/CLAUDE.md
-├── vs-code/...
+├── clangd/Library/Preferences/clangd/config.yaml
+└── vs-code/...        # reference copy only — not a stow package, not linked by install.sh
 ```
 
 Stowing a package symlinks its contents into place, e.g. `nvim/.config/nvim` -> `~/.config/nvim`.
@@ -27,8 +28,12 @@ config there without ever touching this repo.
 ./install.sh
 ```
 
-This stows `nvim`, `tmux`, `ghostty`, `zsh`, and `claude` into `$HOME`. Requires
+This stows `nvim`, `tmux`, `ghostty`, `zsh`, `claude`, and `clangd` into `$HOME`. Requires
 `stow` (`brew install stow`).
+
+Note: on macOS clangd reads its user config from `~/Library/Preferences/clangd/config.yaml`
+(not `~/.config/clangd`), which is why the `clangd` package mirrors that path. It points
+clangd at Homebrew's `g++-16` so GCC headers like `<bits/stdc++.h>` resolve.
 
 Note: `~/.claude` already exists as a real directory (Claude Code state lives
 there), so stow only symlinks the individual `CLAUDE.md` file into it, not the

@@ -6,7 +6,9 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 vim.o.timeout = true
-vim.o.timeoutlen = 5000
+-- Kept short: nvim 0.11+ ships gr* LSP defaults (grn/grr/gra/gri), so the
+-- custom `gr` mapping has to wait this long to rule them out.
+vim.o.timeoutlen = 500
 vim.o.clipboard = "unnamedplus"
 vim.o.foldenable = false
 
@@ -54,9 +56,6 @@ opt.backspace = "indent,eol,start" -- allow backspace on indent, end of line or 
 opt.splitright = true -- split vertical window to the right
 opt.splitbelow = true -- split horizontal window to the bottom
 
--- turn off swapfile
-opt.swapfile = false
-
 opt.scrolloff = 8 -- scroll offset for top and bottom
 opt.isfname:append("@-@")
 
@@ -68,7 +67,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight while yanking",
 	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.on_yank()
 	end,
 })
 

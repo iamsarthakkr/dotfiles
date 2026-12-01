@@ -1,0 +1,7 @@
+CompileFlags:
+  Compiler: /opt/homebrew/bin/g++-16
+  Add:
+    - -std=gnu++20
+    - -Wall
+    - -Wextra
+    - -DLOCAL

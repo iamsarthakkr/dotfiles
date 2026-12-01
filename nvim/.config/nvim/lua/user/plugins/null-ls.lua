@@ -14,6 +14,8 @@ return {
 			sources = {
 				null_ls.builtins.formatting.stylua,
 
+				null_ls.builtins.formatting.google_java_format,
+
 				null_ls.builtins.formatting.prettier,
 
 				null_ls.builtins.formatting.clang_format.with({
@@ -40,6 +42,13 @@ return {
 
 			on_attach = function(client, bufnr)
 				if not client:supports_method("textDocument/formatting") then
+					return
+				end
+
+				-- C/C++ stays manual-format only (<leader>gf); clang-format's
+				-- default LLVM style rewrites competitive/hand-formatted code.
+				local no_format_on_save = { c = true, cpp = true }
+				if no_format_on_save[vim.bo[bufnr].filetype] then
 					return
 				end
 
