@@ -90,19 +90,6 @@ return {
 			},
 		})
 
-		vim.lsp.config("jdtls", {
-			settings = {
-				java = {
-					format = {
-						settings = {
-							url = "./formats/java.xml",
-							profile = "GoogleStyle",
-						},
-					},
-				},
-			},
-		})
-
 		vim.lsp.config("clangd", {
 			cmd = {
 				"clangd",
@@ -116,7 +103,6 @@ return {
 			"lua_ls",
 			"tailwindcss",
 			"clangd",
-			"jdtls",
 		})
 
 		local group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true })
